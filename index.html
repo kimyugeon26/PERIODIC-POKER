@@ -14,147 +14,201 @@ body {
   background:radial-gradient(ellipse at center,#183c32,#07110e 80%);
   color:#eee0bd;
   font-family:Georgia,"Noto Serif KR",serif;
+  padding:20px;
   display:flex;
   align-items:center;
   justify-content:center;
-  padding:20px;
 }
 
 .main {
-  width:min(100%,950px);
+  width:min(100%,1100px);
   min-height:580px;
-  padding:45px 25px;
+  padding:35px 25px;
   border:1px solid #b99a52;
   outline:1px solid #554728;
-  outline-offset:6px;
-  background:rgba(3,12,10,.94);
+  outline-offset:5px;
+  background:rgba(3,12,10,.96);
   box-shadow:0 0 55px #000;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
   text-align:center;
 }
 
 h1 {
   color:#d6b66c;
-  font-size:clamp(32px,6vw,55px);
-  letter-spacing:5px;
+  font-size:clamp(27px,5vw,45px);
+  letter-spacing:4px;
   margin:0;
 }
 
 .subtitle {
   color:#a18d5c;
-  font-size:11px;
-  letter-spacing:4px;
-  margin-top:12px;
+  font-size:10px;
+  letter-spacing:3px;
+  margin-top:10px;
 }
 
 .line {
-  width:180px;
+  width:160px;
   height:1px;
   background:linear-gradient(90deg,transparent,#b99a52,transparent);
-  margin:30px;
+  margin:25px auto;
 }
+
+.screen { display:none; }
+.screen.active { display:block; }
 
 .menu {
   display:grid;
   grid-template-columns:repeat(2,minmax(180px,250px));
+  justify-content:center;
   gap:14px;
-  width:min(100%,520px);
+  margin:35px auto;
 }
 
 button {
-  min-height:58px;
-  padding:14px;
+  min-height:55px;
+  padding:12px;
   background:linear-gradient(120deg,#183329,#0c1d17);
   color:#ead9ad;
   border:1px solid #a98a4d;
   font-family:inherit;
-  font-size:16px;
+  font-size:15px;
   letter-spacing:2px;
   cursor:pointer;
-  transition:.2s;
 }
 
 button:hover,button.selected {
   background:linear-gradient(120deg,#70582b,#263d2d);
-  border-color:#e4c77d;
 }
 
-.menu button:last-child {
-  grid-column:1/3;
-}
-
-.screen {
-  display:none;
-  width:100%;
-  flex-direction:column;
-  align-items:center;
-}
-
-.screen.active {
-  display:flex;
-}
+.menu button:last-child { grid-column:1/3; }
 
 .choices {
   display:flex;
   justify-content:center;
   flex-wrap:wrap;
-  gap:15px;
-  width:100%;
-  max-width:750px;
+  gap:14px;
+  margin:25px auto;
 }
 
 .choice {
   flex:1;
   min-width:180px;
-  max-width:220px;
-  min-height:135px;
-  padding:20px 12px;
+  max-width:230px;
+  min-height:120px;
 }
 
 .choice strong {
   display:block;
   color:#d6b66c;
-  font-size:21px;
+  font-size:20px;
   margin-bottom:12px;
 }
 
 .choice small {
   color:#b6a77e;
-  font-size:12px;
-  line-height:1.7;
+  line-height:1.6;
 }
 
 .actions {
   display:flex;
-  gap:15px;
-  margin-top:35px;
+  justify-content:center;
+  gap:12px;
+  margin:25px auto;
 }
 
-.actions button {
-  min-width:130px;
-}
+.actions button { min-width:125px; }
 
 .description {
   color:#b8a77d;
-  margin:20px 0 30px;
   font-size:14px;
+  margin:20px 0;
 }
 
 #notice {
-  min-height:25px;
-  margin-top:25px;
+  min-height:22px;
   color:#d6b66c;
+  margin-top:20px;
+}
+
+.hand {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin:18px auto 28px;
+}
+
+.card {
+  width:clamp(105px,16vw,155px);
+  min-height:185px;
+  padding:12px 8px;
+  border:2px solid #b99a52;
+  border-radius:8px;
+  background:linear-gradient(145deg,#f3e9d0,#d8c8a5);
+  color:#171b18;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 4px 12px #0008;
+}
+
+.card .number {
+  align-self:flex-start;
+  font-size:10px;
+}
+
+.card .symbol {
+  font-family:Georgia,serif;
+  font-size:43px;
+  font-weight:bold;
+  margin:8px 0 3px;
+}
+
+.card .name {
+  font-size:14px;
+  font-weight:bold;
+}
+
+.card .info {
+  font-family:Arial,sans-serif;
+  font-size:10px;
+  line-height:1.6;
+  margin-top:9px;
+}
+
+.card.back {
+  background:repeating-linear-gradient(45deg,#10271f,#10271f 7px,#183b2e 7px,#183b2e 14px);
+  color:#d6b66c;
+  border:2px solid #b99a52;
+}
+
+.card.back .symbol {
+  font-size:28px;
+}
+
+.hand-title {
+  color:#d6b66c;
+  font-size:17px;
+  letter-spacing:2px;
+  margin-top:25px;
+}
+
+.deck-info {
+  color:#a18d5c;
+  font-size:13px;
+  margin:15px;
 }
 
 @media(max-width:600px) {
-  .main { min-height:540px;padding:35px 15px; }
+  .main { padding:25px 12px; }
   .menu { grid-template-columns:1fr; }
   .menu button:last-child { grid-column:auto; }
-  .choices { flex-direction:column;align-items:center; }
-  .choice { width:100%;max-width:320px; }
+  .choices { flex-direction:column; align-items:center; }
+  .choice { width:100%; }
+  .card { width:calc(33.33% - 8px); min-height:150px; }
+  .card .symbol { font-size:32px; }
+  .card .name { font-size:11px; }
 }
 </style>
 </head>
@@ -162,133 +216,260 @@ button:hover,button.selected {
 <body>
 <main class="main">
 
-  <h1>PERIODIC POKER</h1>
-  <div class="subtitle">THE CHEMISTRY CARD GAME</div>
-  <div class="line"></div>
+<h1>PERIODIC POKER</h1>
+<div class="subtitle">THE CHEMISTRY CARD GAME</div>
+<div class="line"></div>
 
-  <section id="home" class="screen active">
-    <nav class="menu">
-      <button onclick="go('difficulty')">새 게임</button>
-      <button onclick="showNotice('이어하기 기능은 추후 구현됩니다.')">이어하기</button>
-      <button onclick="showNotice('경기 기록 기능은 추후 구현됩니다.')">경기 기록</button>
-      <button onclick="showNotice('도움말 기능은 추후 구현됩니다.')">도움말</button>
-      <button onclick="showNotice('설정 기능은 추후 구현됩니다.')">설정</button>
-    </nav>
-  </section>
+<section id="home" class="screen active">
+  <nav class="menu">
+    <button onclick="go('difficulty')">새 게임</button>
+    <button onclick="notice('이어하기 기능은 추후 구현됩니다.')">이어하기</button>
+    <button onclick="notice('경기 기록 기능은 추후 구현됩니다.')">경기 기록</button>
+    <button onclick="notice('도움말 기능은 추후 구현됩니다.')">도움말</button>
+    <button onclick="notice('설정 기능은 추후 구현됩니다.')">설정</button>
+  </nav>
+</section>
 
-  <section id="difficulty" class="screen">
-    <h2>난이도 선택</h2>
-    <p class="description">컴퓨터의 플레이 전략을 선택하세요.</p>
+<section id="difficulty" class="screen">
+  <h2>난이도 선택</h2>
+  <p class="description">컴퓨터의 플레이 전략을 선택하세요.</p>
+  <div class="choices">
+    <button class="choice" onclick="chooseDifficulty('EASY',this)">
+      <strong>EASY</strong><small>기본적인 카드 조합 전략</small>
+    </button>
+    <button class="choice" onclick="chooseDifficulty('NORMAL',this)">
+      <strong>NORMAL</strong><small>주요 점수 규칙을 고려하는 전략</small>
+    </button>
+    <button class="choice" onclick="chooseDifficulty('HARD',this)">
+      <strong>HARD</strong><small>가능한 교체 조합을 비교하는 전략</small>
+    </button>
+  </div>
+  <div class="actions">
+    <button onclick="go('home')">뒤로</button>
+    <button onclick="goNext('mode')">다음</button>
+  </div>
+</section>
 
-    <div class="choices">
-      <button class="choice" onclick="chooseDifficulty('EASY',this)">
-        <strong>EASY</strong>
-        <small>기본적인 카드 조합 전략</small>
-      </button>
+<section id="mode" class="screen">
+  <h2>카드 모드 선택</h2>
+  <p class="description">원소 카드의 정보 표시 방식을 선택하세요.</p>
+  <div class="choices">
+    <button class="choice" onclick="chooseMode('BEGINNER',this)">
+      <strong>초심자 모드</strong>
+      <small>원소 이름, 기호, 족, 주기, 상태, 분류 표시</small>
+    </button>
+    <button class="choice" onclick="chooseMode('REALITY',this)">
+      <strong>리얼리티 모드</strong>
+      <small>원소 이름과 원소 기호만 표시</small>
+    </button>
+  </div>
+  <div class="actions">
+    <button onclick="go('difficulty')">뒤로</button>
+    <button onclick="startGame()">대전 시작</button>
+  </div>
+</section>
 
-      <button class="choice" onclick="chooseDifficulty('NORMAL',this)">
-        <strong>NORMAL</strong>
-        <small>주요 점수 규칙을 고려하는 전략</small>
-      </button>
+<section id="game" class="screen">
+  <h2 id="roundTitle">ROUND 1</h2>
+  <p class="description" id="gameInfo"></p>
 
-      <button class="choice" onclick="chooseDifficulty('HARD',this)">
-        <strong>HARD</strong>
-        <small>가능한 교체 조합을 비교하는 전략</small>
-      </button>
-    </div>
+  <div class="hand-title">COMPUTER</div>
+  <div id="computerHand" class="hand"></div>
 
-    <div class="actions">
-      <button onclick="go('home')">뒤로</button>
-      <button onclick="goNext('mode')">다음</button>
-    </div>
-  </section>
+  <div class="deck-info" id="deckInfo">남은 카드: 70장</div>
 
-  <section id="mode" class="screen">
-    <h2>카드 모드 선택</h2>
-    <p class="description">원소 카드의 정보 표시 방식을 선택하세요.</p>
+  <div class="hand-title">PLAYER</div>
+  <div id="playerHand" class="hand"></div>
 
-    <div class="choices">
-      <button class="choice" onclick="chooseMode('BEGINNER',this)">
-        <strong>초심자 모드</strong>
-        <small>원소 이름과 기호, 족·주기, 상태와 분류 등 화학 정보를 표시합니다.</small>
-      </button>
+  <p class="description">첫 카드 배분이 완료되었습니다.</p>
 
-      <button class="choice" onclick="chooseMode('REALITY',this)">
-        <strong>리얼리티 모드</strong>
-        <small>원소 이름과 원소 기호만 표시합니다.</small>
-      </button>
-    </div>
+  <button onclick="go('home')">메인 메뉴</button>
+</section>
 
-    <div class="actions">
-      <button onclick="go('difficulty')">뒤로</button>
-      <button onclick="startGame()">대전 시작</button>
-    </div>
-  </section>
-
-  <section id="game" class="screen">
-    <h2>대전 준비</h2>
-    <p class="description" id="gameInfo"></p>
-    <p>다음 개발 단계에서 카드 배분 시스템을 연결합니다.</p>
-    <button onclick="go('home')">메인 메뉴</button>
-  </section>
-
-  <div id="notice"></div>
+<div id="notice"></div>
 
 </main>
 
 <script>
+// 원소 데이터
+// [기호, 이름, 족, 주기, 상태, 분류, 카드 수]
+const elements = [
+["H","수소",1,1,"기체","비금속",4],
+["He","헬륨",18,1,"기체","비금속",2],
+["Li","리튬",1,2,"고체","금속",2],
+["Be","베릴륨",2,2,"고체","금속",1],
+["B","붕소",13,2,"고체","준금속",2],
+["C","탄소",14,2,"고체","비금속",3],
+["N","질소",15,2,"기체","비금속",3],
+["O","산소",16,2,"기체","비금속",4],
+["F","플루오린",17,2,"기체","비금속",2],
+["Ne","네온",18,2,"기체","비금속",2],
+["Na","나트륨",1,3,"고체","금속",3],
+["Mg","마그네슘",2,3,"고체","금속",2],
+["Al","알루미늄",13,3,"고체","금속",2],
+["Si","규소",14,3,"고체","준금속",2],
+["P","인",15,3,"고체","비금속",2],
+["S","황",16,3,"고체","비금속",3],
+["Cl","염소",17,3,"기체","비금속",3],
+["Ar","아르곤",18,3,"기체","비금속",2],
+["K","칼륨",1,4,"고체","금속",2],
+["Ca","칼슘",2,4,"고체","금속",2],
+["Ti","타이타늄",4,4,"고체","금속",1],
+["V","바나듐",5,4,"고체","금속",1],
+["Cr","크로뮴",6,4,"고체","금속",1],
+["Mn","망가니즈",7,4,"고체","금속",1],
+["Fe","철",8,4,"고체","금속",2],
+["Co","코발트",9,4,"고체","금속",1],
+["Ni","니켈",10,4,"고체","금속",1],
+["Cu","구리",11,4,"고체","금속",2],
+["Zn","아연",12,4,"고체","금속",2],
+["Ga","갈륨",13,4,"고체","금속",1],
+["Ge","저마늄",14,4,"고체","준금속",1],
+["As","비소",15,4,"고체","준금속",1],
+["Se","셀레늄",16,4,"고체","비금속",1],
+["Br","브로민",17,4,"액체","비금속",3],
+["Kr","크립톤",18,4,"기체","비금속",1],
+["Rb","루비듐",1,5,"고체","금속",1],
+["Sr","스트론튬",2,5,"고체","금속",1],
+["In","인듐",13,5,"고체","금속",1],
+["Sn","주석",14,5,"고체","금속",1],
+["Sb","안티모니",15,5,"고체","준금속",1],
+["Te","텔루륨",16,5,"고체","준금속",1],
+["I","아이오딘",17,5,"고체","비금속",1],
+["Xe","제논",18,5,"기체","비금속",1],
+["Ba","바륨",2,6,"고체","금속",1],
+["Hg","수은",12,6,"액체","금속",3]
+];
+
 let selectedDifficulty = null;
 let selectedMode = null;
+let deck = [];
+let playerCards = [];
+let computerCards = [];
 
 function go(id) {
-  document.querySelectorAll('.screen').forEach(s => {
-    s.classList.remove('active');
-  });
+  document.querySelectorAll('.screen').forEach(s =>
+    s.classList.remove('active')
+  );
   document.getElementById(id).classList.add('active');
-  document.getElementById('notice').textContent = '';
+  notice('');
 }
 
-function showNotice(message) {
+function notice(message) {
   document.getElementById('notice').textContent = message;
 }
 
 function chooseDifficulty(value,button) {
   selectedDifficulty = value;
-  document.querySelectorAll('#difficulty .choice').forEach(b => {
-    b.classList.remove('selected');
-  });
+  document.querySelectorAll('#difficulty .choice').forEach(b =>
+    b.classList.remove('selected')
+  );
   button.classList.add('selected');
 }
 
 function chooseMode(value,button) {
   selectedMode = value;
-  document.querySelectorAll('#mode .choice').forEach(b => {
-    b.classList.remove('selected');
-  });
+  document.querySelectorAll('#mode .choice').forEach(b =>
+    b.classList.remove('selected')
+  );
   button.classList.add('selected');
 }
 
 function goNext(id) {
   if (!selectedDifficulty) {
-    showNotice('난이도를 먼저 선택하세요.');
+    notice('난이도를 먼저 선택하세요.');
     return;
   }
   go(id);
 }
 
+function createDeck() {
+  deck = [];
+
+  elements.forEach(element => {
+    const [symbol,name,group,period,state,type,count] = element;
+
+    for (let i=0; i<count; i++) {
+      deck.push({
+        symbol,name,group,period,state,type
+      });
+    }
+  });
+
+  // 카드 무작위 섞기
+  for (let i=deck.length-1; i>0; i--) {
+    const j = Math.floor(Math.random()*(i+1));
+    [deck[i],deck[j]] = [deck[j],deck[i]];
+  }
+}
+
+function dealCards() {
+  playerCards = [];
+  computerCards = [];
+
+  // 플레이어와 컴퓨터에게 번갈아 5장씩 배분
+  for (let i=0; i<5; i++) {
+    playerCards.push(deck.pop());
+    computerCards.push(deck.pop());
+  }
+}
+
+function renderCard(card) {
+  const beginner = selectedMode === 'BEGINNER';
+
+  return `
+    <div class="card">
+      <div class="number">${card.group}족 · ${card.period}주기</div>
+      <div class="symbol">${card.symbol}</div>
+      <div class="name">${card.name}</div>
+      ${beginner ? `
+        <div class="info">
+          ${card.state}<br>
+          ${card.type}
+        </div>
+      ` : ''}
+    </div>
+  `;
+}
+
+function renderHands() {
+  document.getElementById('playerHand').innerHTML =
+    playerCards.map(renderCard).join('');
+
+  document.getElementById('computerHand').innerHTML =
+    computerCards.map(() => `
+      <div class="card back">
+        <div class="symbol">✦</div>
+        <div class="name">PERIODIC</div>
+      </div>
+    `).join('');
+
+  document.getElementById('deckInfo').textContent =
+    '남은 카드: ' + deck.length + '장';
+}
+
 function startGame() {
   if (!selectedMode) {
-    showNotice('카드 모드를 먼저 선택하세요.');
+    notice('카드 모드를 먼저 선택하세요.');
     return;
   }
 
+  createDeck();
+  dealCards();
+  renderHands();
+
   document.getElementById('gameInfo').textContent =
-    '난이도: ' + selectedDifficulty +
-    ' / 카드 모드: ' +
-    (selectedMode === 'BEGINNER' ? '초심자' : '리얼리티');
+    selectedDifficulty + ' 난이도 / ' +
+    (selectedMode === 'BEGINNER' ? '초심자 모드' : '리얼리티 모드');
 
   go('game');
 }
+
+// 개발 확인용 데이터 검사
+console.log('원소 종류:', elements.length);
+console.log('전체 카드 수:',
+  elements.reduce((sum,e) => sum+e[6],0)
+);
 </script>
 </body>
 </html>
