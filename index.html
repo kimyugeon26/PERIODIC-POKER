@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PERIODIC POKER</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(ellipse at center, #123b32, #071510 75%);
+      color: #f4e7c1;
+      font-family: Georgia, "Noto Serif KR", serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .game {
+      width: min(90%, 650px);
+      padding: 45px 25px;
+      border: 2px solid #b99a52;
+      border-radius: 22px;
+      background: rgba(3, 12, 10, 0.82);
+      box-shadow: 0 0 35px #000;
+    }
+
+    h1 {
+      color: #d8b96e;
+      font-size: clamp(32px, 7vw, 52px);
+      letter-spacing: 4px;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: #b5a77f;
+      letter-spacing: 3px;
+      margin-bottom: 45px;
+    }
+
+    .menu {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      max-width: 330px;
+      margin: auto;
+    }
+
+    button {
+      padding: 16px;
+      color: #ead8a7;
+      background: linear-gradient(135deg, #172c24, #0a1711);
+      border: 1px solid #b99a52;
+      border-radius: 8px;
+      font-size: 17px;
+      letter-spacing: 2px;
+      cursor: pointer;
+    }
+
+    button:active {
+      background: #705a2c;
+    }
+
+    #message {
+      min-height: 25px;
+      margin-top: 25px;
+      color: #d8b96e;
+    }
+
+    .footer {
+      margin-top: 45px;
+      font-size: 11px;
+      color: #827958;
+      letter-spacing: 2px;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="game">
+    <h1>PERIODIC POKER</h1>
+    <div class="subtitle">THE CHEMISTRY CARD GAME</div>
+
+    <nav class="menu">
+      <button onclick="showMessage('새 게임 준비 중')">새 게임</button>
+      <button onclick="showMessage('진행 중인 경기가 없습니다')">이어하기</button>
+      <button onclick="showMessage('경기 기록 준비 중')">경기 기록</button>
+      <button onclick="showMessage('도움말 준비 중')">도움말</button>
+      <button onclick="showMessage('설정 준비 중')">설정</button>
+    </nav>
+
+    <div id="message"></div>
+
+    <div class="footer">STRATEGY · ELEMENTS · VICTORY</div>
+  </main>
+
+  <script>
+    function showMessage(message) {
+      document.getElementById("message").textContent = message;
+    }
+  </script>
+</body>
+</html>
